@@ -50,7 +50,11 @@ tasks.register('zip', Zip) {
   dependsOn 'packageGapp', 'downloadElgClient'
   archiveFileName = "war-or-climate-narratives.zip"
   from(file("${buildDir}/app")) {
+    include("application.xgapp")
     filter(ReplaceTokens, tokens: [ELG_ENDPOINT: project.properties.elgEndpoint])
+  }
+  from(file("${buildDir}/app")) {
+    exclude("application.xgapp")
   }
   into("plugins") {
     from(zipTree(layout.buildDirectory.file("downloads/gate-elg-client.zip")))

@@ -193,9 +193,6 @@ def main():
     four_categories = False
     with open(args.document, "r", encoding="utf-8") as file:
         document_text = file.read()
-        if document_text.startswith("fourcategories"):
-            document_text = document_text.split("fourcategories")[1]
-            four_categories = True
 
     category, predicted = classify_document(
         document_text,

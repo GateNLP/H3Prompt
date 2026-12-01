@@ -31,7 +31,7 @@ RUN --mount=type=cache,target=$MAMBA_ROOT_PREFIX/pkgs micromamba env create -p /
 
 # now we install the python packages we need
 COPY docker/requirements.txt .
-RUN --mount=type=cache,target=/home/$MAMBA_USER/.cache,uid=$MAMBA_USER_ID,gid=$MAMBA_USER_ID micromamba run -p /h3prompt/env pip install -r requirements.txt
+RUN --mount=type=cache,target=/home/$MAMBA_USER/.cache,uid=$MAMBA_USER_ID,gid=$MAMBA_USER_ID micromamba run -p /h3prompt/env pip install -r requirements.txt && micromamba run -p /h3prompt/env pip uninstall -y mslk
 
 # This will eventually be copying in the web service but for now just
 # pull in the demo script

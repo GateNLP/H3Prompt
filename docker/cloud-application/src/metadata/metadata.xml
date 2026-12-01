@@ -3,6 +3,7 @@
   <pipeline-name>Narratives Classifier: Ukraine/Russia War and Climate Change</pipeline-name>
   <slug>war-or-climate-narratives</slug>
   <ordering>80</ordering>
+  <online-cost>80</online-cost>
   <annotation-selectors>:Narrative</annotation-selectors>
   <additional-annotations></additional-annotations>
   <gate-version>9.0.1</gate-version>

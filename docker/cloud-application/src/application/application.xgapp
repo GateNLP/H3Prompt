@@ -18,7 +18,7 @@
   
   elgClient(requestParams: Utils.featureMap(
      &apos;four_categories&apos;,
-     (fourCatParam &amp;&amp; (fourCatParam == "1" || fourCatParam == "yes" || fourCatParam == "true")) ?: false
+     (fourCatParam &amp;&amp; (fourCatParam[0] == "1" || fourCatParam[0] == "yes" || fourCatParam[0] == "true")) ?: false
   ))
 }</controlScript>
     <prList class="gate.util.persistence.CollectionPersistence">

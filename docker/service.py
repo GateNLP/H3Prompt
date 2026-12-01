@@ -10,7 +10,6 @@ class H3Prompt(FlaskService):
     sub_narratives_with_explanations = demo.load_json('Dataset/sub_narratives_with_explanations.json')
     model, tokenizer = demo.load_model("Model")
 
-    cat_mapping = {"Ukraine-Russia War":"URW", "Climate Change":"CC", "Migration":"M", "Elections":"E", "Other":"Other"}
 
     def process_text(self, request):
         four_categories = bool(request.params and request.params.get("four_categories"))
@@ -23,7 +22,6 @@ class H3Prompt(FlaskService):
             category = "Migration"
         if "election" in category.lower():
             category = "Elections"
-        cat_code = self.cat_mapping[category]
 
         annotations = {}
         annotations.setdefault("Narrative", [])
@@ -35,7 +33,7 @@ class H3Prompt(FlaskService):
                 "features": {
                     "category": category,
                     "main_narrative": "Other",
-                    "sub_narrative": "Other"
+                    "sub_narrative": "Other",
                 },
             })
         else:
@@ -49,7 +47,7 @@ class H3Prompt(FlaskService):
                     "features": {
                         "category": category,
                         "main_narrative": narr,
-                        "sub_narrative": subnarr
+                        "sub_narrative": subnarr,
                     },
                 })
         
